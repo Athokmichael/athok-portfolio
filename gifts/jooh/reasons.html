@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Top 10 Reasons · Bestie Magazine</title>
+  <style>
+    /* SOUR color palette ONLY */
+    :root {
+      --lavender: #D1C4E9;
+      --pink: #F48FB1;
+      --yellow: #FFF59D;
+      --text-dark: #2D2D2D;
+      --white: #FFFFFF;
+      --purple-light: #B39DDB;
+      --purple-soft: #9575CD;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--lavender);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 15px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Dropdown menu */
+    .menu-container {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      z-index: 2000;
+    }
+
+    .hamburger {
+      width: 45px;
+      height: 45px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--pink);
+      border: 2px solid var(--yellow);
+      transition: transform 0.2s;
+    }
+
+    .hamburger:hover {
+      transform: scale(1.05);
+    }
+
+    .hamburger span {
+      width: 22px;
+      height: 3px;
+      background: var(--text-dark);
+      border-radius: 3px;
+    }
+
+    .dropdown {
+      position: absolute;
+      top: 55px;
+      right: 0;
+      background: var(--white);
+      border: 3px solid var(--pink);
+      border-radius: 20px;
+      box-shadow: 6px 6px 0 var(--yellow);
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      min-width: 160px;
+    }
+
+    .dropdown a {
+      padding: 12px 20px;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 1rem;
+      border-bottom: 1px solid var(--lavender);
+      transition: background 0.2s;
+    }
+
+    .dropdown a:last-child {
+      border-bottom: none;
+    }
+
+    .dropdown a:hover {
+      background: var(--pink);
+      color: var(--white);
+    }
+
+    .menu-container.open .dropdown {
+      display: flex;
+    }
+
+    /* Message Jar */
+    .message-jar {
+      position: fixed;
+      bottom: 15px;
+      right: 15px;
+      background: var(--pink);
+      color: var(--text-dark);
+      padding: 12px 20px;
+      border-radius: 50px;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      cursor: pointer;
+      z-index: 2000;
+      transition: transform 0.2s;
+      border: 2px solid var(--yellow);
+      font-size: 1rem;
+    }
+    .message-jar:hover {
+      transform: scale(1.05);
+    }
+    .message-jar span {
+      font-size: 1.3rem;
+      margin-right: 5px;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 3000;
+    }
+    .modal-content {
+      background: var(--white);
+      padding: 30px;
+      max-width: 400px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 10px 10px 0 var(--pink);
+      border: 3px solid var(--yellow);
+      position: relative;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .modal-content p {
+      font-size: 1.2rem;
+      margin: 20px 0;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+    .close-btn {
+      background: var(--pink);
+      border: none;
+      padding: 10px 20px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 30px;
+      border: 2px solid var(--yellow);
+    }
+
+    /* Magazine spread - reduced padding for less scrolling */
+    .magazine-spread {
+      max-width: 1200px;
+      width: 100%;
+      background: var(--white);
+      padding: 30px 30px 50px;
+      border-radius: 20px;
+      box-shadow: 15px 15px 0 var(--pink), 30px 30px 0 var(--yellow);
+      position: relative;
+      margin: 50px 0 40px;
+    }
+
+    /* Two-column layout */
+    .spread-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      position: relative;
+    }
+
+    /* Left page */
+    .left-page {
+      border-right: 2px dashed var(--pink);
+      padding-right: 20px;
+    }
+
+    /* Right page */
+    .right-page {
+      padding-left: 5px;
+    }
+
+    /* Main title */
+    .main-title {
+      font-family: 'Times New Roman', serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--text-dark);
+      line-height: 1.1;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+    .main-title span {
+      color: var(--pink);
+      font-style: italic;
+      display: block;
+      font-size: 3.2rem;
+      text-shadow: 2px 2px 0 var(--yellow);
+    }
+
+    /* Reasons container */
+    .reasons-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Individual reason item */
+    .reason-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      position: relative;
+      z-index: 5;
+      background: rgba(255,255,255,0.8);
+      padding: 8px 12px;
+      border-radius: 8px;
+      backdrop-filter: blur(2px);
+      border-left: 4px solid var(--pink);
+    }
+
+    .reason-number {
+      font-size: 3.5rem;
+      font-weight: 900;
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1;
+      min-width: 60px;
+      text-align: right;
+      letter-spacing: -2px;
+      color: var(--pink);
+      text-shadow: 2px 2px 0 var(--yellow);
+    }
+
+    .reason-content {
+      flex: 1;
+    }
+
+    .reason-title {
+      font-family: 'Times New Roman', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 3px;
+      line-height: 1.2;
+      border-bottom: 1px dotted var(--pink);
+      display: inline-block;
+    }
+
+    .reason-desc {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      line-height: 1.3;
+      opacity: 0.9;
+      margin-top: 3px;
+    }
+
+    /* Decorative elements container */
+    .decor {
+      position: absolute;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Polaroid photos */
+    .polaroid {
+      background: var(--white);
+      padding: 6px 6px 12px 6px;
+      box-shadow: 6px 6px 12px rgba(0,0,0,0.1), 3px 3px 0 var(--pink);
+      transform: rotate(var(--rot, 5deg));
+      width: 110px;
+      text-align: center;
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+      border: 2px solid var(--lavender);
+      z-index: 15;
+    }
+    .polaroid img {
+      width: 100%;
+      height: 90px;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 4px;
+      border: 2px solid var(--white);
+    }
+    .polaroid1 {
+      top: 8%;
+      right: 1%;
+      --rot: 8deg;
+    }
+    .polaroid2 {
+      bottom: 6%;
+      left: 2%;
+      --rot: -5deg;
+    }
+
+    /* Lipstick kiss */
+    .lipstick {
+      top: 45%;
+      left: 8%;
+      font-size: 2.5rem;
+      transform: rotate(-15deg);
+      opacity: 0.5;
+      color: var(--pink);
+    }
+
+    /* Safety pins */
+    .safety-pin1 {
+      top: 65%;
+      left: 4%;
+      font-size: 1.8rem;
+      transform: rotate(30deg);
+      color: var(--pink);
+    }
+    .safety-pin2 {
+      bottom: 30%;
+      right: 6%;
+      font-size: 1.8rem;
+      transform: rotate(-15deg);
+      color: var(--pink);
+    }
+
+    /* Purple hearts */
+    .heart {
+      font-size: 2rem;
+      animation: pulse 2s infinite ease-in-out;
+      color: var(--purple-soft);
+    }
+    .heart1 { top: 4%; left: 12%; }
+    .heart2 { bottom: 18%; right: 22%; animation-delay: 0.5s; }
+    .heart3 { top: 72%; left: 42%; animation-delay: 1s; }
+    .heart4 { top: 28%; right: 32%; }
+
+    /* Bows */
+    .bow {
+      font-size: 2rem;
+      opacity: 0.7;
+    }
+    .bow1 { top: 6%; left: 38%; transform: rotate(-10deg); color: var(--pink); }
+    .bow2 { bottom: 12%; right: 42%; transform: rotate(15deg); color: var(--lavender); }
+    .bow3 { top: 52%; left: 68%; transform: rotate(5deg); color: var(--pink); }
+    .bow4 { top: 82%; left: 18%; transform: rotate(-8deg); color: var(--lavender); }
+
+    /* Butterflies */
+    .butterfly {
+      font-size: 1.8rem;
+      animation: float 3s infinite ease-in-out;
+      color: var(--purple-light);
+    }
+    .butterfly1 { top: 2%; left: 58%; }
+    .butterfly2 { bottom: 8%; right: 58%; animation-delay: 1s; }
+    .butterfly3 { top: 38%; left: 78%; animation-delay: 0.5s; }
+    .butterfly4 { top: 68%; right: 12%; }
+    .butterfly5 { top: 18%; left: 82%; animation-delay: 1.2s; }
+
+    /* Handwritten captions */
+    .caption {
+      font-family: 'Courier New', cursive;
+      font-size: 1rem;
+      color: var(--text-dark);
+      background: var(--lavender);
+      padding: 5px 15px;
+      border-radius: 40px;
+      transform: rotate(var(--rot, -2deg));
+      box-shadow: 3px 3px 0 var(--pink);
+      border: 1px dashed var(--yellow);
+      position: absolute;
+      white-space: nowrap;
+      z-index: 20;
+    }
+    .caption1 {
+      top: 18%;
+      left: 22%;
+      --rot: -3deg;
+      background: var(--pink);
+      color: white;
+    }
+    .caption2 {
+      bottom: 22%;
+      right: 12%;
+      --rot: 2deg;
+      background: var(--yellow);
+      color: var(--text-dark);
+    }
+
+    /* Quote box */
+    .quote-box {
+      position: absolute;
+      bottom: 15px;
+      right: 30px;
+      font-family: 'Times New Roman', serif;
+      font-size: 0.95rem;
+      font-style: italic;
+      background: var(--lavender);
+      padding: 10px 18px;
+      border-radius: 40px;
+      border: 2px dotted var(--pink);
+      max-width: 260px;
+      text-align: center;
+      z-index: 25;
+      box-shadow: 4px 4px 0 var(--yellow);
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    /* ===== MOBILE RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px 8px;
+        display: block;
+      }
+
+      .magazine-spread {
+        padding: 20px 15px 70px;
+        margin: 60px 0 40px;
+        box-shadow: 10px 10px 0 var(--pink), 20px 20px 0 var(--yellow);
+      }
+
+      .spread-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .left-page {
+        border-right: none;
+        border-bottom: 2px dashed var(--pink);
+        padding-right: 0;
+        padding-bottom: 20px;
+      }
+
+      .right-page {
+        padding-left: 0;
+        padding-top: 5px;
+      }
+
+      .main-title {
+        font-size: 2.2rem;
+        margin-bottom: 15px;
+      }
+      .main-title span {
+        font-size: 2.5rem;
+      }
+
+      .reason-item {
+        padding: 8px 10px;
+        gap: 12px;
+      }
+
+      .reason-number {
+        font-size: 2.8rem;
+        min-width: 50px;
+      }
+
+      .reason-title {
+        font-size: 1.2rem;
+      }
+
+      .reason-desc {
+        font-size: 0.85rem;
+      }
+
+      .polaroid {
+        width: 90px;
+      }
+      .polaroid img {
+        height: 70px;
+      }
+      .polaroid1 {
+        top: 2%;
+        right: 0%;
+      }
+      .polaroid2 {
+        bottom: 2%;
+        left: 0%;
+      }
+
+      .lipstick {
+        top: 40%;
+        left: 2%;
+        font-size: 2rem;
+        opacity: 0.3;
+      }
+
+      .safety-pin1 {
+        top: 55%;
+        left: 1%;
+        font-size: 1.6rem;
+      }
+      .safety-pin2 {
+        bottom: 20%;
+        right: 1%;
+        font-size: 1.6rem;
+      }
+
+      .heart1 { top: 1%; left: 5%; }
+      .heart2 { bottom: 1%; right: 10%; }
+      .heart3 { top: 60%; left: 90%; }
+      .heart4 { top: 25%; right: 5%; }
+
+      .bow1 { top: 0.5%; left: 25%; }
+      .bow2 { bottom: 0.5%; right: 30%; }
+      .bow3 { top: 45%; left: 95%; }
+      .bow4 { top: 75%; left: 5%; }
+
+      .butterfly1 { top: 0.5%; left: 50%; }
+      .butterfly2 { bottom: 0.5%; right: 50%; }
+      .butterfly3 { top: 30%; left: 85%; }
+      .butterfly4 { top: 80%; right: 5%; }
+      .butterfly5 { top: 15%; left: 70%; }
+
+      .caption1 {
+        top: 8%;
+        left: 8%;
+        font-size: 0.85rem;
+        white-space: normal;
+        max-width: 140px;
+        padding: 4px 8px;
+      }
+      .caption2 {
+        bottom: 8%;
+        right: 5%;
+        font-size: 0.85rem;
+        white-space: normal;
+        max-width: 120px;
+        padding: 4px 8px;
+      }
+
+      .quote-box {
+        bottom: -45px;
+        left: 50%;
+        transform: translateX(-50%);
+        right: auto;
+        font-size: 0.85rem;
+        padding: 8px 15px;
+        white-space: normal;
+        width: 90%;
+        max-width: 280px;
+      }
+    }
+
+    /* Extra small devices */
+    @media (max-width: 480px) {
+      .magazine-spread {
+        padding: 15px 12px 70px;
+      }
+
+      .main-title {
+        font-size: 1.8rem;
+      }
+      .main-title span {
+        font-size: 2rem;
+      }
+
+      .reason-item {
+        padding: 6px 8px;
+        gap: 10px;
+      }
+
+      .reason-number {
+        font-size: 2.4rem;
+        min-width: 45px;
+      }
+
+      .reason-title {
+        font-size: 1rem;
+      }
+
+      .reason-desc {
+        font-size: 0.8rem;
+      }
+
+      .polaroid {
+        width: 75px;
+      }
+      .polaroid img {
+        height: 55px;
+      }
+
+      .caption1, .caption2 {
+        font-size: 0.75rem;
+        max-width: 110px;
+        padding: 3px 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Dropdown Menu -->
+  <div class="menu-container" id="menuContainer">
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <div class="dropdown">
+      <a href="home.html">Home</a>
+      <a href="reasons.html">Always & forever </a>
+      <a href="love.html">Memories</a>
+    </div>
+  </div>
+
+  <!-- Message Jar -->
+  <div class="message-jar" onclick="showRandomMessage()">
+    <span>🎁</span> Tap when..
+  </div>
+
+  <!-- Modal -->
+  <div id="messageModal" class="modal">
+    <div class="modal-content">
+      <span style="font-size:2.5rem;">🎀</span>
+      <p id="message-text"></p>
+      <button class="close-btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <!-- Magazine Spread -->
+  <div class="magazine-spread">
+    <div class="spread-inner">
+      <!-- LEFT PAGE -->
+      <div class="left-page">
+        <div class="main-title">
+          Top 10 Reasons<br>Why You're<br><span>Simply the Best(est)!</span>
+        </div>
+
+        <div class="reasons-container">
+          <!-- Reasons 1-5 -->
+          <div class="reason-item">
+            <div class="reason-number">1</div>
+            <div class="reason-content">
+              <div class="reason-title">You have the biggest , softest heart </div>
+              <div class="reason-desc">You love so deeply and purely. Your kindness isn't forced it's just who you are. Anyone around you feels it instantly❤️</div>
+            </div>
+          </div>
+
+          <div class="reason-item">
+            <div class="reason-number">2</div>
+            <div class="reason-content">
+              <div class="reason-title">The Best Listener Ever</div>
+              <div class="reason-desc">You don't just hear people you feel them. You never dismiss emotions, never make anyone feel dramatic, and you always make space for what others are going through.</div>
+            </div>
+          </div>
+
+          <div class="reason-item">
+            <div class="reason-number">3</div>
+            <div class="reason-content">
+              <div class="reason-title">love your laugh!!✨</div>
+              <div class="reason-desc">Your laugh is contagious in the best way. Even on heavy days, you somehow make everything lighter just by being you</div>
+            </div>
+          </div>
+
+          <div class="reason-item">
+            <div class="reason-number">4</div>
+            <div class="reason-content">
+              <div class="reason-title">Quietly Strong, Unbreakably Resilient 💪🏽🌸</div>
+              <div class="reason-desc">You carry so much and still show up with grace. Even when you endure things in silence, your strength speaks loudly. I know you're strong but I also hope you always remember you don't have to carry everything alone..</div>
+            </div>
+          </div>
+
+          <div class="reason-item">
+            <div class="reason-number">5</div>
+            <div class="reason-content">
+              <div class="reason-title">Always There When I Need You</div>
+              <div class="reason-desc">Through thick and thin, you never hesitate to show up.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PAGE -->
+      <div class="right-page">
+        <div class="reasons-container">
+          <!-- Reasons 6-10 -->
+          <div class="reason-item">
+            <div class="reason-number">6</div>
+            <div class="reason-content">
+              <div class="reason-title">You're Fearlessly Yourself</div>
+              <div class="reason-desc">You're unapologetically YOU, and it's amazing to see.</div>
+            </div>
+          </div>
+
+          <div class="reason-item">
+            <div class="reason-number">7</div>
+            <div class="reason-content">
+              <div class="reason-title">I Love That You're the Kind of Pretty That Shines 💕✨</div>
+              <div class="reason-desc">Not just physically beautiful, but soul-beautiful. The kind of beauty that makes people feel safe, seen, and deeply loved.</div>
+            </div>
+          </div>
+
+          <div class="reason-item">
+            <div class="reason-number">8</div>
+            <div class="reason-content">
+              <div class="reason-title">You're Unmatched</div>
+              <div class="reason-desc">There's no one else like you truly one of a kind.</div>
+            </div>
+          </div>
+
+          <div class="reason-item">
+            <div class="reason-number">9</div>
+            <div class="reason-content">
+              <div class="reason-title">Your Heart Is Pure Care 🌸</div>
+              <div class="reason-desc">You show up for people not because you have to, but because that's just who you are</div>
+            </div>
+          </div>
+
+          <div class="reason-item">
+            <div class="reason-number">10</div>
+            <div class="reason-content">
+              <div class="reason-title">You're My Ultimate Best Friend</div>
+              <div class="reason-desc">Through thick and thin, there's no one else I'd rather have by my side❤️.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DECORATIVE ELEMENTS – ALL PRESERVED -->
+    
+    <!-- Polaroid photos - FIXED PATHS for Netlify -->
+    <div class="decor polaroid polaroid1">
+      <img src="Images/jooh.jpeg" alt="Jooh smiling">
+      <div>✨ always smiling ✨</div>
+    </div>
+    <div class="decor polaroid polaroid2">
+      <img src="Images/us.jpeg" alt="Jooh and bestie">
+      <div>💜 you & me 💜</div>
+    </div>
+    
+    <!-- Lipstick kiss -->
+    <div class="decor lipstick">💋</div>
+    
+    <!-- Safety pins -->
+    <div class="decor safety-pin1">🧷</div>
+    <div class="decor safety-pin2">🧷</div>
+    
+    <!-- Purple Hearts -->
+    <div class="decor heart heart1">💜</div>
+    <div class="decor heart heart2">💜</div>
+    <div class="decor heart heart3">💜</div>
+    <div class="decor heart heart4">💜</div>
+    
+    <!-- Bows -->
+    <div class="decor bow bow1">🎀</div>
+    <div class="decor bow bow2">🎀</div>
+    <div class="decor bow bow3">🎀</div>
+    <div class="decor bow bow4">🎀</div>
+    
+    <!-- Butterflies -->
+    <div class="decor butterfly butterfly1">🦋</div>
+    <div class="decor butterfly butterfly2">🦋</div>
+    <div class="decor butterfly butterfly3">🦋</div>
+    <div class="decor butterfly butterfly4">🦋</div>
+    <div class="decor butterfly butterfly5">🦋</div>
+    
+    <!-- Handwritten captions -->
+    <div class="decor caption caption1">Here's to endless laughs and unforgettable memories!</div>
+    <div class="decor caption caption2">You're magic! ✨</div>
+    
+    <!-- Quote box with main message -->
+    <div class="quote-box">
+      <span style="font-size: 1.3rem;">🎀</span> opposite ends of the pendulum yet we compliment each other! <span style="font-size: 1.3rem;">🦋</span>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('menuContainer').classList.toggle('open');
+    }
+
+    window.addEventListener('click', function(e) {
+      const menu = document.getElementById('menuContainer');
+      if (!menu.contains(e.target)) {
+        menu.classList.remove('open');
+      }
+    });
+
+    const messages = [
+      "Philippians 4:6-7 — Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God.",
+      "Psalm 139:17-18 — How precious to me are your thoughts, God! How vast is the sum of them!",
+      "2 Corinthians 12:9 — My grace is sufficient for you, for my power is made perfect in weakness.",
+      "Romans 15:13 — May the God of hope fill you with all joy and peace.",
+      "Isaiah 43:2 — When you pass through the waters, I will be with you.",
+      "Psalm 46:1 — God is our refuge and strength, an ever-present help in trouble.",
+      "Jeremiah 29:11 — For I know the plans I have for you, declares the Lord.",
+      "Joshua 1:9 — Be strong and courageous. Do not be afraid.",
+      "Romans 8:28 — In all things God works for the good of those who love him.",
+      "Psalm 34:18 — The Lord is close to the brokenhearted.",
+      "Lamentations 3:22-23 — His compassions never fail; they are new every morning.",
+      "Zephaniah 3:17 — He will rejoice over you with gladness.",
+      "Philippians 4:13 — I can do all this through him who gives me strength.",
+      "Proverbs 3:5 — Trust in the Lord with all your heart.",
+      "Psalm 23:4 — Even though I walk through the darkest valley, I will fear no evil.",
+      "John 14:27 — Peace I leave with you; my peace I give you.",
+      "1 Peter 5:7 — Cast all your anxiety on him because he cares for you.",
+      "Psalm 94:19 — When anxiety was great within me, your consolation brought me joy.",
+      "Isaiah 40:31 — Those who hope in the Lord will renew their strength.",
+      "Matthew 5:14 — You are the light of the world.",
+      "You have been assigned this mountain to show others it can be moved.",
+      "The world doesn't need you to fit in. It needs you to shine.",
+      "Be patient with yourself. Nothing in nature blooms all year.",
+      "You are a once-in-an-eternity event.",
+      "You have survived 100% of your hardest days.",
+      "I found my soulmate in a friendship.",
+      "You are more than enough, whole, capable, loved.",
+      "You are the light in someone's darkness.",
+      "Your story isn't over yet.",
+      "You are both a masterpiece and a work in progress.",
+      "You are magic wrapped in skin.",
+      "The world became kinder the day you were born.",
+      "Sometimes just breathing is an act of bravery.",
+      "You are not a drop in the ocean, you are the ocean.",
+      "There is no one better at being you.",
+      "Your heart is pure — protect it.",
+      "You are stronger than the storms.",
+      "Stars can't shine without darkness.",
+      "I hope you never forget how much you are loved."
+    ];
+
+    function showRandomMessage() {
+      const randomIndex = Math.floor(Math.random() * messages.length);
+      document.getElementById('message-text').innerText = messages[randomIndex];
+      document.getElementById('messageModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('messageModal').style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('messageModal');
+      if (event.target === modal) {
+        modal.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>

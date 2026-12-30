@@ -1,0 +1,27 @@
+window.GIFT = {
+  name: "Rachel",
+  olderName: "Your September girl",
+  colors: {
+    hotPink: "#ff2d95",
+    bubblegum: "#ff6ad5",
+    purple: "#7a3cff",
+    lavender: "#c9a7ff",
+    indigo: "#4f46e5",
+    violet: "#8b5cf6",
+    electric: "#22d3ee",
+    aqua: "#5eead4",
+  },
+  audioFile: "",
+  compliments: [
+    "You are so deeply loved.",
+    "Life is sweeter with you in it.",
+    "Every beautiful thing coming your way? You deserve it.",
+    "Don't you ever underestimate how special you are.",
+    "Your September girl is always rooting for you.",
+    "You're someone's favourite person. Mine, actually.",
+    "You never have to be anyone but yourself.",
+    "The world is prettier with you in it.",
+    "You're loved even on the days we don't talk.",
+    "Someone adores you endlessly. Hi, it's me.",
+  ],
+};

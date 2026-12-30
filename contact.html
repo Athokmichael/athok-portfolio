@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Athok Michael Chol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Fredoka:wght@500;600;700&family=Mea+Culpa&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="ann">Say hey. I read every note.</div>
+  <header class="nav">
+    <div class="wrap">
+      <a class="mark" href="index.html">Athok</a>
+      <button class="menu-btn" data-menu type="button" aria-expanded="false">Menu</button>
+      <ul class="links" data-links>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="clients.html">Clients</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <p class="eyebrow" style="color:#f6d7ea">Contact</p>
+          <h1>Let's make something thoughtful.</h1>
+          <p>If you have a website, a product idea, or a collaboration in mind, write to me. The form comes straight to my inbox.</p>
+          <p style="margin-top:22px">Email</p>
+          <p><a href="mailto:athokpriscilla@gmail.com">athokpriscilla@gmail.com</a></p>
+          <p style="margin-top:18px">
+            <a class="social-icon" href="https://www.linkedin.com/in/athok-michael-chol-605a853bb" target="_blank" rel="noopener" aria-label="Athok Michael Chol on LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
+              </svg>
+            </a>
+          </p>
+        </div>
+        <form class="contact-form" action="https://formsubmit.co/athokpriscilla@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New note from the Athok portfolio">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="http://127.0.0.1:5508/contact.html?sent=1">
+          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
+          <label>
+            Name
+            <input type="text" name="name" required autocomplete="name">
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" required autocomplete="email">
+          </label>
+          <label>
+            Message
+            <textarea name="message" rows="5" required></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">Send to my inbox</button>
+          <p class="form-note" data-form-note hidden>Thank you. Your note is on its way to my inbox.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span class="mark">Athok</span>
+      <span>© <span data-year></span> Athok Michael Chol</span>
+    </div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

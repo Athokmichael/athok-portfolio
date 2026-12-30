@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartSpend preview</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #eef6f1;
+      font-family: "Segoe UI", sans-serif;
+    }
+    .phone {
+      width: 390px;
+      height: 844px;
+      background: #f5faf7;
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px rgba(0, 71, 171, .18);
+      position: relative;
+    }
+    .header {
+      background: #00a651;
+      color: #fff;
+      padding: 42px 24px 48px;
+    }
+    .header small { opacity: .9; font-size: 15px; }
+    .header h1 { font-size: 28px; margin-top: 4px; }
+    .streak { display: flex; gap: 12px; align-items: center; margin-top: 16px; }
+    .flame { font-size: 36px; }
+    .streak b { display: block; font-size: 22px; }
+    .streak span { font-size: 13px; opacity: .92; }
+    .card {
+      margin: -20px 16px 0;
+      background: #fff;
+      border-radius: 22px 22px 16px 16px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0, 71, 171, .08);
+    }
+    .card h2, .recent h2 { color: #0047ab; font-size: 16px; }
+    .muted { color: #5b6472; margin-top: 8px; font-size: 14px; }
+    .bar { height: 14px; background: #e5e7eb; border-radius: 99px; margin-top: 10px; overflow: hidden; }
+    .bar i { display: block; width: 42%; height: 100%; background: #00a651; }
+    .left { color: #00a651; font-weight: 700; margin-top: 8px; }
+    .add {
+      margin-top: 20px;
+      width: 100%;
+      border: 0;
+      background: #0047ab;
+      color: #fff;
+      border-radius: 12px;
+      padding: 14px;
+      font-weight: 700;
+    }
+    .recent { margin-top: 24px; }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #e5e7eb;
+      color: #5b6472;
+      font-size: 14px;
+    }
+    .row b { color: #0047ab; }
+    .nav {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 72px;
+      background: #fff;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      color: #0047ab;
+      font-size: 11px;
+      text-align: center;
+      padding-top: 10px;
+      border-top: 1px solid #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="header">
+      <small>Hi Athok</small>
+      <h1>Your budget.</h1>
+      <div class="streak">
+        <div class="flame">🔥</div>
+        <div>
+          <b>6 day streak</b>
+          <span>Keep going. Log today to stay on track.</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Daily budget</h2>
+      <p class="muted">Spent KES 420 of KES 1000</p>
+      <div class="bar"><i></i></div>
+      <p class="left">Remaining: KES 580</p>
+      <button class="add">+ Add Expense</button>
+      <div class="recent">
+        <h2>Recent expenses</h2>
+        <div class="row"><span>Lunch · Food</span><b>KES 180</b></div>
+        <div class="row"><span>Matatu · Transport</span><b>KES 80</b></div>
+        <div class="row"><span>Airtime · Bills</span><b>KES 160</b></div>
+      </div>
+    </div>
+    <div class="nav">
+      <div>Home</div>
+      <div>Add</div>
+      <div>Analytics</div>
+      <div>Leaders</div>
+      <div>Profile</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ff2d95" />
+    <meta name="description" content="A magical birthday surprise" />
+    <title>A little something for Rachel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Outfit:wght@400;500;600;700&family=Patrick+Hand&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#stage">Skip to surprise</a>
+
+    <div class="world" aria-hidden="true">
+      <div class="sky-melt"></div>
+      <div class="sun"></div>
+      <div class="sea">
+        <div class="sparkle-sea"></div>
+        <svg class="dolphin d1" viewBox="0 0 140 80">
+          <ellipse cx="52" cy="48" rx="38" ry="16" fill="#7af8ff" />
+          <path fill="#b9a6ff" d="M78 40c18-16 36-18 54-10-14 10-18 22-12 34-16-8-28-6-40 4-4-10-8-18-2-28z" />
+          <path fill="#67e8f9" d="M28 40c-10-16-20-18-28-10 8 4 12 14 8 22 8-2 14-6 20-12z" />
+          <circle fill="#2e1065" cx="96" cy="36" r="3.2" />
+          <circle fill="#fff" cx="95" cy="35" r="1" />
+        </svg>
+        <svg class="dolphin d2" viewBox="0 0 140 80">
+          <ellipse cx="52" cy="48" rx="38" ry="16" fill="#f0abfc" />
+          <path fill="#67e8f9" d="M78 40c18-16 36-18 54-10-14 10-18 22-12 34-16-8-28-6-40 4-4-10-8-18-2-28z" />
+          <path fill="#e879f9" d="M28 40c-10-16-20-18-28-10 8 4 12 14 8 22 8-2 14-6 20-12z" />
+          <circle fill="#2e1065" cx="96" cy="36" r="3.2" />
+          <circle fill="#fff" cx="95" cy="35" r="1" />
+        </svg>
+      </div>
+      <div class="bubbles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="flowers">
+        <i class="hibiscus h1"></i>
+        <i class="hibiscus h2"></i>
+        <i class="hibiscus h3"></i>
+        <i class="plumeria p1"></i>
+        <i class="plumeria p2"></i>
+      </div>
+      <div class="butterflies">
+        <span class="bf b1"></span>
+        <span class="bf b2"></span>
+        <span class="bf b3"></span>
+        <span class="bf b4"></span>
+      </div>
+      <div class="droplets">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <canvas id="sparkles" class="sparkle-canvas"></canvas>
+    <canvas id="trail" class="trail-canvas"></canvas>
+    <div class="wipe" id="wipe"></div>
+
+    <nav class="chrome" aria-label="Surprise progress">
+      <button type="button" class="back-btn" id="back-btn" hidden>←</button>
+      <div class="hearts" id="hearts"></div>
+    </nav>
+
+    <div class="mini-player" id="mini-player" hidden>
+      <button type="button" class="mini-cd" id="mini-cd" aria-label="Toggle song"></button>
+      <div>
+        <strong>Happy Birthday</strong>
+        <span id="mini-state">Paused</span>
+      </div>
+      <button type="button" class="mini-toggle" id="mini-toggle">▶</button>
+    </div>
+
+    <main id="stage" class="stage">
+      <section class="screen active" data-page="0" aria-label="Envelope">
+        <p class="whisper">pssst... Rachel! 💗</p>
+        <p class="lede">I made you a little something.</p>
+        <button class="envelope-hit" id="open-envelope" type="button" aria-label="Open your surprise">
+          <div class="envelope" id="envelope">
+            <div class="env-back"></div>
+            <div class="env-note"></div>
+            <div class="env-front"></div>
+            <div class="env-flap"></div>
+            <div class="env-ribbon">
+              <span class="rh"></span>
+              <span class="rv"></span>
+              <span class="knot"></span>
+            </div>
+            <span class="gem g1"></span>
+            <span class="gem g2"></span>
+            <span class="gem g3"></span>
+          </div>
+        </button>
+        <button type="button" class="btn" id="open-envelope-btn">Open your surprise 🎀</button>
+      </section>
+
+      <section class="screen" data-page="1" aria-label="Happy birthday" hidden>
+        <span class="badge">December girl ✨</span>
+        <h1 class="gloss">Happy Birthday,<br />Rachel! 💗</h1>
+        <p class="lede">Today the whole sky is dressed up for you.</p>
+        <p class="lede soft">Another year of you being absolutely wonderful.</p>
+        <button type="button" class="btn" data-next>Sing with me 🎶</button>
+      </section>
+
+      <section class="screen" data-page="2" aria-label="Sing-along" hidden>
+        <h1 class="gloss small">Sing it loud</h1>
+        <div class="player">
+          <div class="cd" id="cd"><i></i></div>
+          <p class="track">Happy Birthday (for Rachel)</p>
+          <div class="waves" id="waves"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+          <p class="karaoke" id="karaoke">Tap play when you’re ready.</p>
+          <div class="row">
+            <button type="button" class="btn" id="play-btn">Play 🎵</button>
+            <button type="button" class="btn ghost" id="pause-btn" hidden>Pause</button>
+          </div>
+        </div>
+        <button type="button" class="btn next-later" id="to-letter" hidden>Read your letter 💌</button>
+      </section>
+
+      <section class="screen" data-page="3" aria-label="Letter" hidden>
+        <h1 class="gloss small">Just a reminder of how loved you are</h1>
+        <article class="letter" id="letter">
+          <div class="letter-bow"></div>
+          <div class="letter-scroll">
+            <p>Rachel, my love 🥹💗</p>
+            <p>Happy birthday, pretty girl!</p>
+            <p>I don't think I'll ever find enough words for how much I love you. You are so special to me, and I hope you never, ever forget it.</p>
+            <p>We've known each other since we were little, and I feel so lucky that I got to grow up with you. You're not just my cousin. You're my other half, my girl, someone I'll always hold close.</p>
+            <p>Of course, I have to remind you that I'm the older one. September comes before December, so technically I'll always be the wiser one. 😂 But seriously, I wouldn't trade having you in my life for anything.</p>
+            <p>I know we don't talk every day. We both have our own lives and our own seasons. But none of that changes how I feel about you. We don't have to be talking all the time to be connected. I still think about you, I still pray for you, and your happiness still means so much to me.</p>
+            <p>I adore you. I really do.</p>
+            <p>I want life to be beautiful to you. I want you to have happiness that feels easy, love that feels safe, friendships that are real and opportunities that take you places you never imagined. I hope this new chapter is kind to you, your quiet wishes come true, your heart finds peace and you always have a million reasons to smile.</p>
+            <p>You don't have to do anything extraordinary to deserve love. You don't have to be the loudest in the room or show up in every picture for people to see how wonderful you are. I love you exactly as you are.</p>
+            <p>No matter how much we grow or how busy life gets, you will always have a very special place in my heart.</p>
+            <p>So here's to you, my December girl. To more birthdays, more laughter, more life, and always having someone who loves you endlessly.</p>
+            <p>Happy birthday, my girl.</p>
+            <p>I love you so, so much. Always. 💗</p>
+            <p class="sign">Your September girl 🎀</p>
+            <span class="beat-heart">♥</span>
+          </div>
+        </article>
+        <button type="button" class="btn next-later" id="to-meter" hidden>One important question 💅🏽</button>
+      </section>
+
+      <section class="screen" data-page="4" aria-label="Self-love meter" hidden>
+        <h1 class="gloss small">Rachel, how much do you love yourself?</h1>
+        <button type="button" class="btn" id="meter-btn">Let's find out 💗</button>
+        <div class="meter" id="meter">?</div>
+        <p class="reveal" id="meter-copy" hidden>Good. Because that's how much the world should love you. Never settle for less, pretty girl.</p>
+        <p class="lede soft" id="meter-sub" hidden>Your older cousin said so, and she's always right. (Most of the time.) 😂</p>
+        <button type="button" class="btn next-later" id="to-dose" hidden data-next>Keep going ✨</button>
+      </section>
+
+      <section class="screen" data-page="5" aria-label="Daily dose of love" hidden>
+        <h1 class="gloss small">Daily dose of love</h1>
+        <button type="button" class="holo" id="holo" aria-live="polite">
+          <span>Tap for a reminder.</span>
+        </button>
+        <button type="button" class="btn" id="remind-btn">Remind me again 💌</button>
+        <button type="button" class="btn next-later" id="to-wish" hidden data-next>Make a wish 🎂</button>
+      </section>
+
+      <section class="screen" data-page="6" aria-label="Make a wish" hidden>
+        <h1 class="gloss small">Make a wish, Rachel!</h1>
+        <p class="lede soft">Tap every candle.</p>
+        <div class="cake-scene">
+          <div class="candles" id="candles"></div>
+          <div class="tier t3"><span class="drip"></span><span class="pearls"></span></div>
+          <div class="tier t2"><span class="drip"></span><span class="pearls"></span><b class="icing">Rachel</b></div>
+          <div class="tier t1"><span class="drip"></span><span class="pearls"></span><i class="bloom"></i></div>
+          <div class="stand"><span></span></div>
+        </div>
+        <p class="reveal" id="wish-copy" hidden>May every wish your heart is holding find its way to you.</p>
+        <button type="button" class="btn next-later" id="made-wish" hidden>I made my wish ✨</button>
+      </section>
+
+      <section class="screen" data-page="7" aria-label="One more thing" hidden>
+        <h1 class="gloss small">Wait... one more thing!</h1>
+        <button type="button" class="gift-hit" id="gift-hit" aria-label="Open last surprise">
+          <div class="gift" id="gift">
+            <div class="lid"></div>
+            <div class="box"></div>
+            <div class="bow"></div>
+          </div>
+        </button>
+        <button type="button" class="btn" id="gift-btn">Open your last surprise 🎀</button>
+        <div class="finale" id="finale" hidden>
+          <p>Rachel, if there's one thing I hope you never doubt, it's how loved you are.</p>
+          <p>You will always have me in your corner, cheering for you, praying for you, celebrating you and wanting the very best for you.</p>
+          <p>Life may take us through different seasons, but you will always be my girl.</p>
+          <p>Happy birthday, my little December girl.</p>
+          <p class="sign">I love you endlessly. 💗</p>
+          <button type="button" class="btn" id="again-btn">Experience it again ✨</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
