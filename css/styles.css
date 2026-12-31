@@ -440,7 +440,14 @@ section[id] { scroll-margin-top: 96px; }
 .contact-form textarea { resize: vertical; min-height: 120px; }
 .contact-form .btn { justify-self: start; background: #fff; color: var(--deep); }
 .contact-form .honey { display: none; }
-.form-note { color: #fff; font-weight: 600; }
+.form-note {
+  color: #fff;
+  font-weight: 600;
+  background: rgba(255,255,255,.14);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+.form-note[hidden] { display: none; }
 
 .foot {
   padding: 36px 0 48px;
